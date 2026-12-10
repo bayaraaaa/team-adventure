@@ -13,14 +13,17 @@ public class Game {
         Room lab = new Room("компьютерын лабораторид");
         Room library = new Room("номын санд");
         Room cafe = new Room("цайны газарт");
+        Room restroom = new Room("00-өрөөнд");
 
         outside.setExit("east", lobby);
+        outside.setExit("north", restroom);
         lobby.setExit("west", outside);
         lobby.setExit("north", classroom);
         lobby.setExit("east", lab);
         lobby.setExit("south", cafe);
         classroom.setExit("south", lobby);
         classroom.setExit("east", library);
+        classroom.setExit("west", restroom);
         lab.setExit("west", lobby);
         library.setExit("west", classroom);
         cafe.setExit("north", lobby);
