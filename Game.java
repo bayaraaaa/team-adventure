@@ -23,6 +23,7 @@ public class Game {
         lobby.setExit("south", cafe);
         classroom.setExit("south", lobby);
         classroom.setExit("east", library);
+        
         classroom.setExit("west", restroom);
         lab.setExit("west", lobby);
         library.setExit("west", classroom);
