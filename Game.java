@@ -39,13 +39,12 @@ public class Game {
      * TODO: currentRoom.getExit-ээр хөрш өрөөг ав.
      */
     
-public String goRoom(String direction) {
-    Room nextRoom = currentRoom.getExit(direction);
 
-    if (nextRoom == null) {
-        return "Тэр зүгт гарц алга!";
-    }
-
+        public String goRoom(String direction) {
+        Room nextRoom = currentRoom.getExit(direction);
+        if (nextRoom == null) {
+            return "Тэр зүгт гарц алга!";
+        }
     currentRoom = nextRoom;
 
     return currentRoom.getLongDescription();
