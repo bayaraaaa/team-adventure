@@ -8,6 +8,6 @@
 |Гишүүд | Хариуцах ажил |
 |--------|---------------|
 | bayaraaaa | «Өрөө нэмэх: (шийдэгдээгүй)» |
-| bilguundelger | Идэх |
+| bilguundelger | inventory,talk|
 
 
