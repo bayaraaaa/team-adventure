@@ -24,23 +24,34 @@ public class Room {
      * TODO: exits-д хадгал.
      */
     public void setExit(String direction, Room neighbor) {
-    }
+    exits.put(direction, neighbor);
+}
 
     /**
      * direction зүгийн хөрш өрөө; гарц байхгүй бол null.
      * TODO: exits-ээс ав.
      */
-    public Room getExit(String direction) {
-        return null;
-    }
+   public Room getExit(String direction) {
+    return exits.get(direction);
+}
+
 
     /**
      * "Гарц: north east" — байгаа гарцууд north, east, south, west дарааллаар.
      * TODO: чиглэл бүрт containsKey-ээр шалга.
      */
     public String getExitString() {
-        return "Гарц:";
+    String result = "Гарц:";
+    String[] directions = {"north", "east", "south", "west"};
+
+    for (String direction : directions) {
+        if (exits.containsKey(direction)) {
+            result += " " + direction;
+        }
     }
+
+    return result;
+}
 
     /** "Чи ангид байна." ба дараагийн мөрөнд гарцууд. */
     public String getLongDescription() {
