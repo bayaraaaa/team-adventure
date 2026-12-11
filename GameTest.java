@@ -37,11 +37,21 @@ public class GameTest {
         String text = game.goRoom("east");
         assertEquals("Чи номын санд байна.\nГарц: west", text);
     }
-    
+
     @Test
     public void testGoRoomAndBack() {
         assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
         game.goRoom("north");
         assertEquals("00-өрөөнд", game.getCurrentRoom().getDescription());
+    }
+
+    @Test
+    public void goWhereGymIs() {
+        assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
+
+        game.goRoom("south");
+
+        assertEquals("фитнес өрөөнд",
+            game.getCurrentRoom().getDescription());
     }
 }
