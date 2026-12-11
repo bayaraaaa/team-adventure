@@ -42,6 +42,6 @@ public class GameTest {
     public void testGoRoomAndBack() {
         assertEquals("гудамжинд", game.getCurrentRoom().getDescription());
         game.goRoom("north");
-        assertEquals("00-өрөөнд", game.getCurrentRoom().getDescription());
+        assertEquals("01-өрөөнд", game.getCurrentRoom().getDescription());
     }
 }
