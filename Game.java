@@ -31,8 +31,10 @@ public class Game {
         cafe.setExit("north", lobby);
         outside.setExit("south", gym);
         gym.setExit("north", outside);
-        gym.setExit("west", cafe);
-        cafe.setExit("east", gym);
+        gym.setExit("east", cafe);
+        cafe.setExit("west", gym);
+        restroom.setExit("south", outside);
+        restroom.setExit("east", classroom);
 
         currentRoom = outside;
     }
