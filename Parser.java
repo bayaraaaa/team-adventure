@@ -1,13 +1,30 @@
 /**
  * Parser — тоглогчийн бичсэн мөрийг команд болгоно.
  */
+
 public class Parser {
 
     /**
-     * "go east" → Command("go", "east"); "look" → Command("look", null); хоосон мөр → Command(null, null).
-     * TODO: мөрийг trim, toLowerCase хийгээд split(" +")-оор үг болго.
+     * "go east" → Command("go", "east")
+     * "look" → Command("look", null)
+     * хоосон мөр → Command(null, null).
      */
     public Command parse(String line) {
-        return new Command(null, null);
+        line = line.trim().toLowerCase();
+
+        if (line.isEmpty()) {
+            return new Command(null, null);
+        }
+
+        String[] words = line.split(" +");
+
+        String firstWord = words[0];
+        String secondWord = null;
+
+        if (words.length > 1) {
+            secondWord = words[1];
+        }
+
+        return new Command(firstWord, secondWord);
     }
 }
