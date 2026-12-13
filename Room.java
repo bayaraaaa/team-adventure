@@ -1,3 +1,4 @@
+
 import java.util.ArrayList;
 import java.util.HashMap;
 
@@ -17,72 +18,70 @@ public class Room {
         items = new ArrayList<>();
     }
 
-    /** Өрөөний тайлбар ("ангид" гэх мэт). */
+    /** Өрөөний тайлбар. */
     public String getDescription() {
         return description;
     }
 
-    /**
-     * direction зүгт neighbor өрөө рүү гарц тавина.
-     * TODO: exits-д хадгал.
-     */
+    /** Гарц нэмнэ. */
     public void setExit(String direction, Room neighbor) {
         exits.put(direction, neighbor);
     }
 
-    /**
-     * direction зүгийн хөрш өрөө; гарц байхгүй бол null.
-     * TODO: exits-ээс ав.
-     */
-
+    /** Хөрш өрөөг буцаана. */
     public Room getExit(String direction) {
         return exits.get(direction);
     }
-    
-    /**
-     * "Гарц: north east" — байгаа гарцууд north, east, south, west дарааллаар.
-     * TODO: чиглэл бүрт containsKey-ээр шалга.
-     */
-    public String getExitString() {   
+
+    /** Байгаа гарцуудыг харуулна. */
+    public String getExitString() {
         String returnString = "Гарц:";
-        String[] directions = {"north", "east", "south", "west"};       
+        String[] directions = {"north", "east", "south", "west"};
+
         for (String dir : directions) {
             if (exits.containsKey(dir)) {
                 returnString += " " + dir;
             }
-        }        
+        }
+
         return returnString;
     }
-    
-    /**
-     * item-ийг өрөөнд тавина.
-     * TODO: items-д нэм.
-     */
+
+    /** Item-ийг өрөөнд нэмнэ. */
     public void addItem(Item item) {
+        items.add(item);
     }
 
-    /**
-     * "Эд зүйл: ном цүнх" — нэмсэн дарааллаар.
-     * TODO: item бүрийн нэрийг " "-тэй нэм (getExitString шиг).
-     */
+    /** Өрөөнд байгаа эд зүйлсийн нэрийг буцаана. */
     public String getItemString() {
-        return "Эд зүйл:";
+        String returnString = "Эд зүйл:";
+
+        for (Item item : items) {
+            returnString += " " + item.getName();
+        }
+
+        return returnString;
     }
 
-    /**
-     * name нэртэй эд зүйлийг өрөөнөөс гаргаж буцаана; байхгүй бол null.
-     * TODO: дугаартай for-оор хай, олдвол items.remove(i)-ийг буцаа.
-     */
+    /** Нэрээр нь эд зүйлийг хайж, олдвол устган буцаана. */
     public Item removeItem(String name) {
+        for (int i = 0; i < items.size(); i++) {
+            if (items.get(i).getName().equals(name)) {
+                return items.remove(i);
+            }
+        }
+
         return null;
     }
 
-    /** "Чи ангид байна.", гарцууд, эд зүйл байвал тэдгээр — тус бүр шинэ мөрөнд. */
+    /** Өрөөний дэлгэрэнгүй тайлбар. */
     public String getLongDescription() {
         String text = "Чи " + description + " байна.\n" + getExitString();
+
         if (!items.isEmpty()) {
             text = text + "\n" + getItemString();
         }
+
         return text;
     }
 }

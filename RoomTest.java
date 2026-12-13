@@ -47,4 +47,37 @@ public class RoomTest {
         hall.setExit("north", kitchen);
         assertEquals("Гарц: north west", hall.getExitString());
     }
+
+    @Test
+    public void addItemToRoom() {
+        Room room = new Room("ангид");
+        Item book = new Item("ном");
+
+        room.addItem(book);
+
+        assertEquals("Эд зүйл: ном", room.getItemString());
+    }
+
+    @Test
+    public void getItemStringShowsAllItems() {
+        Room room = new Room("ангид");
+
+        room.addItem(new Item("ном"));
+        room.addItem(new Item("цүнх"));
+
+        assertEquals("Эд зүйл: ном цүнх", room.getItemString());
+    }
+
+    @Test
+    public void removeItemFromRoom() {
+        Room room = new Room("ангид");
+        Item book = new Item("ном");
+
+        room.addItem(book);
+
+        Item removedItem = room.removeItem("ном");
+
+        assertEquals(book, removedItem);
+        assertEquals("Эд зүйл:", room.getItemString());
+    }
 }
